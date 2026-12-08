@@ -16,10 +16,14 @@ import ContactSection from "@/components/sections/ContactSection.vue";
 
 // Data
 const events = ref<EventResponse[]>();
-fetchEvents().then(e => events.value = e);
+fetchEvents()
+	.then(e => events.value = e)
+	.catch(() => { events.value = []; });
 
 const albums = ref<AlbumResponse[]>();
-fetchGallery().then(g => albums.value = g);
+fetchGallery()
+	.then(g => albums.value = g)
+	.catch(() => { albums.value = []; });
 </script>
 
 <template>

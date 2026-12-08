@@ -1,6 +1,6 @@
 <template>
 				<footer class="py-5 bg-black border-top border-secondary border-opacity-25 text-center">
-								<div class="container">
+								<div class="container" v-reveal>
 
 												<h5 class="text-uppercase fw-bold text-white mb-4 ls-2">Sledujte nás</h5>
 
@@ -35,10 +35,10 @@
 .social-icon {
 				display: flex; align-items: center; justify-content: center;
 				width: 50px; height: 50px; font-size: 1.5rem;
-				border-radius: 50%; background-color: #1a1a1a; color: #bbb;
+				border-radius: 50%; background-color: var(--bg-surface, #18181c); color: #bbb;
 				transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 				text-decoration: none;
-				border: 1px solid rgba(255,255,255,0.05);
+				border: 1px solid rgba(255,255,255,0.06);
 }
 
 .social-icon:hover {

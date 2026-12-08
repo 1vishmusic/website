@@ -1,33 +1,101 @@
-/* src/assets/main.css */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700;900&display=swap');
+/* src/assets/css/main.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600;700;900&display=swap');
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css");
 
 :root {
-    --bg-darker: #121212;
-    --brand-red: #dc3545;
+    --bg-base: #09090b;
+    --bg-darker: #111114;
+    --bg-surface: #18181c;
+    --bg-surface-hover: #222228;
+    --text-primary: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --brand-red: #e11d48;
+    --brand-red-text: #f43f5e;
+    --brand-amber: #f59e0b;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
 }
 
 body {
     font-family: 'Montserrat', sans-serif;
-    background-color: #000;
-    color: #fff;
-    overflow-x: hidden; /* Prevence horizontálního scrollu */
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
 }
 
+/* Jemná filmová textura přes tmavé pozadí */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+
+/* Sjednocená moderní tmavá paleta nad Bootstrapem */
+.bg-black { background-color: var(--bg-base) !important; }
+.bg-darker { background-color: var(--bg-darker) !important; }
+.bg-dark { background-color: var(--bg-surface) !important; }
+.text-secondary { color: var(--text-muted) !important; }
+.text-danger { color: var(--brand-red-text) !important; }
+.border-danger { border-color: var(--brand-red) !important; }
+
 /* Utility třídy */
-.bg-darker { background-color: var(--bg-darker); }
+.fw-black { font-weight: 900 !important; }
 .ls-2 { letter-spacing: 2px; }
 .ls-3 { letter-spacing: 3px; }
 .cursor-pointer { cursor: pointer; }
 
 /* Společné hover efekty */
-.hover-scale img { transition: transform 0.6s ease; }
-.hover-scale:hover img { transform: scale(1.1); }
+.hover-scale img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.hover-scale:hover img { transform: scale(1.08); }
 
-.hover-lift { transition: transform 0.3s ease, background-color 0.3s; }
+.hover-lift { transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; }
 .hover-lift:hover {
-    transform: translateY(-5px);
-    background-color: #2c2c2c !important;
+    transform: translateY(-4px);
+    background-color: var(--bg-surface-hover) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Scroll reveal animace */
+.reveal-element {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-element.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal-element {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Skeleton načítání */
+.skeleton-box {
+    background: linear-gradient(90deg, #18181c 25%, #24242a 50%, #18181c 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.5s infinite ease-in-out;
+}
+
+@keyframes skeletonShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
 /* Lightbox animace */
